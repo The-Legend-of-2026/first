@@ -1,0 +1,43 @@
+# ============================================================
+#  这个仓库只放"源码 + 文档 + 可重新生成的东西"
+#  被忽略的四类：构建产物 / 可再生的合成集 / 含人脸的实拍原图 / 工具内部目录
+# ============================================================
+
+# ---- 1. 构建产物（可用 build.bat 重新编译出来）----
+build/*.exe
+build/*.o
+build/*.obj
+*.pdb
+
+# ---- 2. 合成测试集（约 256 MB，可用 tests/gen_scenes.py 重新生成）----
+# 生成方法：python tests/gen_scenes.py std   /   python tests/gen_scenes.py hard --hard
+# 注意：tests/samples/（6 张演示用样张，约 15 MB）故意保留，克隆后 run_demo.bat 可直接跑
+/samples/
+/hard/
+
+# ---- 3. 含人脸的实拍原图（隐私，不随仓库公开）----
+# tests/实拍记录.md 与 docs 里的记录仍保留，但照片本身不上传
+data/captures/
+tests/实拍/
+tests/复核图/
+
+# ---- 4. 工具/IDE 内部目录 ----
+.workbuddy/
+.acl-reports/
+.review_gen/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# ---- 5. AI 会话原始记录（7.5 MB 机器格式，D8 另交；如仓库设为私有可取消注释）----
+docs/d8/
+
+# ---- 6. 作业原件截图（老师发的材料，不放到公开仓库）----
+docs/作业原图/
+
+# ---- 7. 系统杂项 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp

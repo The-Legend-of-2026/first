@@ -1,0 +1,10 @@
+# 测试工具链依赖（仅 tests/ 与 tools/ 下的脚本需要）
+#
+# 交付程序 build/colorrec.exe 本身零第三方依赖，不需要本文件。
+# 安装：pip install -r requirements.txt
+#
+# 实测版本（开发机）：
+#   Python 3.12.14 / numpy 2.3.5 / Pillow 12.3.0
+
+numpy>=1.21
+Pillow>=9.0
